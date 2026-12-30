@@ -1,0 +1,7 @@
+-- Anatome Seed Data for Brain, Heart, and Knee cases
+insert into cases (slug, code, category, difficulty, estimated_minutes, title, disease_name, disease_summary, glb_url, secondary_glb_url, mri_slice_urls, scan_modality, scan_orientation, total_slices)
+values
+  ('brain', 'CASE-NEURO-01', 'NEUROLOGY', 'Advanced', 35, 'Human Brain — Frontal Glioblastoma', 'Glioblastoma (IDH-wildtype)', 'Aggressive primary astrocytic tumor with microvascular proliferation and necrotic core.', '/models/brain_left.glb', '/models/brain_right.glb', '["/mri/brain/axial_t1ce_gbm.jpg","/mri/brain/coronal_t1ce_gbm.jpg","/mri/brain/axial_reference.jpg"]'::jsonb, 'MRI 3.0T T1+C', 'AXIAL / CORONAL T1-W + CONTRAST', 36),
+  ('heart', 'CASE-CARDIO-02', 'CARDIOLOGY', 'Intermediate', 30, 'Human Heart — Coronary Artery Disease', 'LAD Coronary Artery Stenosis', 'High-grade atherosclerotic plaque narrowing (~85%) of the proximal LAD coronary artery.', '/models/heart_covering.glb', '/models/heart_left.glb', '["/mri/heart/axial_cta_labeled.jpg"]'::jsonb, 'CT 256-SLICE CTA', 'AXIAL CARDIAC CT ANGIOGRAM', 48),
+  ('knee', 'CASE-ORTHO-03', 'ORTHOPEDICS', 'Foundational', 25, 'Human Knee Joint — ACL Tear', 'Complete ACL Rupture', 'Complete mid-substance tear of the Anterior Cruciate Ligament with joint effusion.', '/models/knee_clean.glb', '/models/knee_patella_fx.glb', '["/mri/knee/sagittal_mri_real.png","/mri/knee/sagittal_reference.jpg"]'::jsonb, 'MRI 1.5T MSK', 'SAGITTAL PD-FS / T1 MRI', 28)
+on conflict (slug) do nothing;

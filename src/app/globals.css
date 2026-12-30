@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #f7f6f2;
+    color: #252d2d;
+  }
+
+  * {
+    border-color: #e6e4de;
+  }
+}
+
+/* Custom hairline scrollbars for clinical panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cfccc4;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #91a99a;
+}
+
+.viewport-scroll::-webkit-scrollbar-thumb {
+  background: #384949;
+}
+
+/* Range slider styling for MRI/CT slice scrubber */
+input[type='range'].slice-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #2f3f3f;
+  outline: none;
+}
+
+input[type='range'].slice-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #91a99a;
+  border: 2px solid #eaf2f2;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+
+input[type='range'].slice-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  background: #d8eceb;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
